@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@layer base {
+  @media print {
+    /* Esconde elementos de navegação e o próprio botão */
+    nav, .tabs-list, button, .filters-container { display: none !important; }
+    
+    /* Garante que Header e Footer apareçam no papel */
+    .print-header, .print-footer { display: flex !important; position: relative; }
+    
+    /* Expande o conteúdo para ocupar a folha A4 inteira */
+    .main-content { width: 100%; margin: 0; padding: 0; }
+    .card, .chart-container, section { break-inside: avoid; page-break-inside: avoid; border: 1px solid #e2e8f0; margin-bottom: 2rem; background: white !important; }
+    
+    /* Force charts to be visible and high fidelity */
+    .recharts-responsive-container {
+      width: 100% !important;
+      height: 400px !important;
+    }
+
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    body {
+      background: white !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+#btn-gerar-relatorio {
+  cursor: pointer !important;
+}
